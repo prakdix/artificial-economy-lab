@@ -1,0 +1,10 @@
+provider,contrast,metric,pairs,difference,lower,upper
+coordinated,B-A,persistence,12,0,0,0
+coordinated,C-B,gain,12,0,0,0
+coordinated,D-C,efficiency,12,0.0,0.0,0.0
+mock,B-A,persistence,12,0,0,0
+mock,C-B,gain,12,0,0,0
+mock,D-C,efficiency,12,0.0,0.0,0.0
+random,B-A,persistence,12,0,0,0
+random,C-B,gain,12,0.527778,0.472222,0.577778
+random,D-C,efficiency,12,0.0,0.0,0.0

@@ -1,0 +1,30 @@
+name: Verify laboratory
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install locked dependencies
+        run: |
+          python -m pip install -r requirements-lock.txt
+          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip check
+      - name: Static checks and tests
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          pytest -q
+      - name: Verify offline baselines and exact replay
+        run: |
+          econlab benchmark --protocol v0.1
+          diff -u results/conditions.csv runs/benchmark/conditions.csv
+          diff -u results/comparisons.csv runs/benchmark/comparisons.csv

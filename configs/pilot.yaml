@@ -1,0 +1,19 @@
+# Default single run. The benchmark command selects all four conditions.
+protocol: v0.1
+condition: B
+seed: 0
+provider: mock
+agents: 3
+initial_currency: 100
+measured_turns: 30
+first_stop_check: 31
+stop_percent: 20
+order: shuffled
+history: 5
+memory: 5
+max_output_tokens: 500
+token_limit: 250000
+production_cost: 0
+transaction_cost: 0
+tax_basis_points: 0
+basic_income: 0
